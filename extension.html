@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MgaPogi Extension — Project</title>
+<meta name="description" content="MgaPogi Extension: a Manifest V3 Chrome extension that extracts quiz data from Canvas pages and the Canvas REST API and sends it through Discord to the Server project. See the pipeline run on a sample quiz.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MgaPogi Extension — Project">
+<meta property="og:description" content="MgaPogi Extension: a Manifest V3 Chrome extension that extracts quiz data from Canvas pages and the Canvas REST API and sends it through Discord to the Server project. See the pipeline run on a sample quiz.">
+<meta property="og:url" content="https://xmenombrog.github.io/extension.html">
+<meta property="og:image" content="https://xmenombrog.github.io/assets/thumbs/extension.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/demos.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#100B21}
+body:has(.t-day){background:#F7F6FB}
+.t-night{--bg:#100B21;--surface:#18132D;--surface-2:#221C3A;--ink:#EFEDF8;--ink-2:#CBC7DD;--muted:#A6A0BC;--line:#373350;--line-soft:#26223D;--accent:#C8AEFA;--accent-2:#F6A3AF;--btn:#C8AEFA;--btn-ink:#100B21;--btn-hover:#EFEDF8;--star:rgba(239,237,248,0.5);--star-dim:rgba(200,174,250,0.4);color-scheme:dark}
+.t-day{--bg:#F7F6FB;--surface:#FDFDFF;--surface-2:#EAE8F3;--ink:#18132D;--ink-2:#423E5B;--muted:#605C79;--line:#D1CFDD;--line-soft:#E2E0EA;--accent:#623BAB;--accent-2:#A6344F;--btn:#623BAB;--btn-ink:#F7F6FB;--btn-hover:#18132D;--star:rgba(24,19,45,0.22);--star-dim:rgba(98,59,171,0.24);color-scheme:light}
+.band{--band:#18132D;--band-ink:#EFEDF8;--band-muted:#A6A0BC;--band-line:#373350;--band-accent:#C8AEFA;--accent:#C8AEFA;--accent-2:#F6A3AF;--star:rgba(239,237,248,0.4);--star-dim:rgba(200,174,250,0.3)}
+.stars{background-image:radial-gradient(circle at 18% 26%,var(--star) 0 1px,transparent 1.6px),radial-gradient(circle at 72% 64%,var(--star-dim) 0 1.2px,transparent 2px),radial-gradient(circle at 44% 82%,var(--star) 0 0.7px,transparent 1.3px);background-size:190px 190px,270px 270px,350px 350px}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--accent)}
+.band a:hover{color:var(--band-accent)}
+.btn:hover{background:var(--btn-hover) !important;color:var(--btn-ink) !important}
+.toggle:hover{border-color:var(--accent) !important}
+.tile{transition:border-color .2s ease,background-color .2s ease}
+.tile:hover{border-color:var(--band-accent) !important;background-color:rgba(200,174,250,0.06) !important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:var(--accent);color:var(--bg)}
+@media (max-width:600px){.mast-nav{order:3;width:100%}}
+.t-day .icon-sun,.t-night .icon-moon{display:none}
+[hidden]{display:none !important}
+[hidden]{display:none !important}
+.ex-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:st}
+.ex-steps li{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.ex-steps li::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:12.5px;flex:none}
+.ex-steps li[aria-current="step"]{color:var(--ink);font-weight:500}
+.ex-steps li[aria-current="step"]::before{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.ex-page{border-radius:14px;overflow:hidden;background:#FBFAFE;color:#1d1a2b;border:1px solid var(--line);font-size:15px}
+.ex-page-bar{padding:10px 14px;background:#ECE9F5;color:#5b5675;font-size:12.5px;border-bottom:1px solid #dcd8ea}
+.ex-page-body{padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.ex-q{display:flex;flex-direction:column;gap:6px;padding-bottom:12px;border-bottom:1px solid #e6e3ef}
+.ex-q:last-child{border-bottom:0;padding-bottom:0}
+.ex-q .question_text{margin:0 0 2px;font-weight:600;line-height:1.45}
+.ex-q label{display:flex;align-items:center;gap:8px;line-height:1.4;padding:2px 4px;border-radius:6px}
+.ex-q select{font:inherit;padding:2px 6px;border-radius:6px;border:1px solid #c9c5da;background:#fff;color:#1d1a2b}
+.ex-q .ex-qmeta{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:11.5px;color:#7a7592}
+.ex-radio{width:14px;height:14px;border-radius:50%;border:2px solid #9c97b3;box-sizing:border-box;flex:none}
+.ex-radio.on{border-color:#7B4FD6;background:radial-gradient(circle,#7B4FD6 0 3px,transparent 3.5px)}
+.ex-hit{outline:2px solid #7B4FD6;outline-offset:2px;background:rgba(123,79,214,.10);transition:background-color .2s ease}
+.ex-page.is-submitted .ex-page-bar::after{content:"  · submitted";color:#1f8a3a}
+.ex-out{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ex-out .term{max-height:300px}
+.ex-log{height:190px;font-size:12.5px}
+.ex-embed{border-left:4px solid #FF69B4;border-radius:8px;background:#0B0E24;color:#DCD8EE;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px;border:1px solid rgba(239,237,248,.12);border-left-width:4px;border-left-color:#FF69B4}
+.ex-embed-title{margin:0;font-weight:600;color:#fff}
+.ex-embed-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:6px 16px}
+.ex-embed-fields p{margin:0;line-height:1.5}
+.ex-embed code{font-family:'DM Mono',ui-monospace,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:4px}
+.ex-embed-foot{margin:0;font-size:12px;color:#8E89A8}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script src="assets/extension/demo.js" defer></script>
+</head>
+<body>
+<div id="top" class="t-night" style="background: var(--bg); color: var(--ink); font-family: 'Jost', 'Futura', 'Avenir Next', 'Century Gothic', sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color 0.3s ease, color 0.3s ease">
+  <script src="site.js"></script>
+
+  <!-- Masthead and title, over a faint starfield -->
+  <div class="stars" style="border-bottom: 1px solid var(--line-soft)">
+    <header>
+      <div style="max-width: 1280px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
+        <a href="index.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto">
+          <span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+          <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1; letter-spacing: 0.01em">Ombrog</span>
+        </a>
+        <nav class="mast-nav" aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">
+          <a href="index.html#projects" style="display: flex; align-items: center; min-height: 44px">Projects</a>
+          <a href="index.html#resume" style="display: flex; align-items: center; min-height: 44px">Résumé</a>
+          <a href="index.html#contact" style="display: flex; align-items: center; min-height: 44px">Contact</a>
+        </nav>
+        <button type="button" class="toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme" style="width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color 0.2s ease">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Title -->
+    <section aria-labelledby="pj-title" style="max-width: 1280px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+      <a href="index.html#projects" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
+        <span>All projects</span>
+      </a>
+      <p style="margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">
+        <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+        <span>Browser extension</span>
+        <span>2025–2026</span>
+        <span style="color: var(--accent-2)">v2.3.1</span>
+      </p>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
+        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+          <h1 id="pj-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.03em; text-wrap: balance">MgaPogi Extension</h1>
+          <p style="margin: 0; max-width: 40rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--ink-2); text-wrap: pretty">A Chrome extension that extracts question and answer data from Canvas quiz pages and the Canvas REST API, keeps it in local storage, and sends it through Discord to the Server project’s database.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+          <a class="btn" href="#demo" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; transition: background-color 0.2s ease, color 0.2s ease">
+            <span>See the pipeline</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg>
+          </a>
+          <a href="server.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)"><span>The server it talks to</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- Facts -->
+    <div style="border-bottom: 1px solid var(--line-soft)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); box-sizing: border-box">
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 40px">
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
+            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Type</dt>
+            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">Chrome extension, Manifest V3</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
+            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Built with</dt>
+            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">JavaScript, Canvas REST API</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
+            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Sends to</dt>
+            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">Discord, then the Server</dd>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
+            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Version</dt>
+            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">2.3.1</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- Interactive demo -->
+    <section id="demo" aria-labelledby="demo-title" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 8px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 64px">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
+            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+            <span>Try it</span>
+          </p>
+          <h2 id="demo-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">Watch it extract</h2>
+        </div>
+        <p style="margin: 0; max-width: 34rem; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty">The same selectors, regular expressions and de-duplication the content script uses, run on a made-up quiz, followed by the API calls, messages and database documents that come after. Nothing leaves your browser.</p>
+      </div>
+      <div class="demo" id="ex-demo">
+        <div class="demo-card">
+          <h3 class="demo-h">Sample quiz page</h3>
+          <div class="ex-page" id="ex-page">
+            <div class="ex-page-bar mono">/courses/4820/quizzes/30917/take</div>
+            <div class="ex-page-body">
+              <div class="ex-q">
+                <span class="question_type" hidden>multiple_choice_question</span>
+                <span class="ex-qmeta">question_1101 · multiple_choice_question</span>
+                <p class="question_text" id="question_1101_question_text">Which data structure processes items in first-in, first-out order?</p>
+                <label for="question_1101_answer_5001"><span class="ex-radio on" aria-label="selected"></span> Queue</label>
+                <label for="question_1101_answer_5002"><span class="ex-radio" aria-hidden="true"></span> Stack</label>
+                <label for="question_1101_answer_5003"><span class="ex-radio" aria-hidden="true"></span> Binary tree</label>
+              </div>
+              <div class="ex-q">
+                <span class="question_type" hidden>multiple_choice_question</span>
+                <span class="ex-qmeta">question_1102 · multiple_choice_question</span>
+                <p class="question_text" id="question_1102_question_text">What does the HTTP status code 404 mean?</p>
+                <label for="question_1102_answer_5004"><span class="ex-radio" aria-hidden="true"></span> Forbidden</label>
+                <label for="question_1102_answer_5005"><span class="ex-radio" aria-hidden="true"></span> Not Found</label>
+                <label for="question_1102_answer_5006"><span class="ex-radio on" aria-label="selected"></span> Server error</label>
+              </div>
+              <div class="ex-q">
+                <span class="question_type" hidden>multiple_dropdowns_question</span>
+                <span class="ex-qmeta">question_1103 · multiple_dropdowns_question</span>
+                <p class="question_text" id="question_1103_question_text">Complete the sentence: HTML stands for HyperText Markup ____.</p>
+                <div>HyperText Markup <select class="question_input" id="question_1103_5011" disabled><option value="">[ Choose ]</option><option value="5011" selected>Language</option><option value="5012">Logic</option><option value="5013">Link</option></select></div>
+              </div>
+            </div>
+          </div>
+          <ol class="ex-steps" id="ex-steps">
+            <li>Extract from the page</li>
+            <li>Fetch the results from the Canvas API</li>
+            <li>Send each question to Discord</li>
+            <li>Server ingests it into MongoDB</li>
+          </ol>
+          <button type="button" class="btn-demo" id="ex-next" style="align-self: flex-start">Run the content script</button>
+          <p class="demo-note">A made-up course, quiz and answers. The highlighted elements are the ones the content script reads.</p>
+        </div>
+        <div class="demo-card">
+          <h3 class="demo-h">Extension console</h3>
+          <pre class="term ex-log" id="ex-log" aria-live="polite"></pre>
+          <div class="ex-out" id="ex-out"><p class="demo-note">Press the button to run each stage of the pipeline.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="ex-how" style="border-top: 1px solid var(--line-soft)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
+        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
+            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+            <span>Overview</span>
+          </p>
+          <h2 id="ex-how" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">How it extracts data</h2>
+        </div>
+        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+          <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.35; text-wrap: pretty">Content scripts read what the page already shows, the Canvas API fills in the results, and nothing is sent until the two line up.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 40px">
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Page scraping.</strong> Question text, IDs, types and images, every answer choice, and dropdown options, read with the same selectors Canvas renders.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Local stacks.</strong> Results are merged into localStorage and de-duplicated by question and answer ID, so revisiting a page never doubles the data.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Canvas REST API.</strong> Three calls, using the signed-in session: the quiz, its submissions, and the submission history with points per question.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>New Quizzes too.</strong> Scripts run in every frame and wait for late-loading elements, so the LTI-based quiz engine is covered as well.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Safe sending.</strong> Questions from a different quiz are skipped, messages go out 500 ms apart with a progress bar, and data is cleared only after Discord accepts it.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Settings.</strong> A popup with toggles saved to extension storage, plus a keyboard shortcut.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="ex-server" style="border-top: 1px solid var(--line-soft)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
+        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
+            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+            <span>Architecture</span>
+          </p>
+          <h2 id="ex-server" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">How it talks to the server</h2>
+        </div>
+        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+          <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.35; text-wrap: pretty">The extension never talks to the database directly. A Discord channel sits in between, and the Server does the rest.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 40px">
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Discord as the hand-off.</strong> Each question becomes one embed: the course and quiz as the title, the question, the answer lines and a footer with the version, question ID and type.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Ingest.</strong> The Server’s bot reads the channel, parses each embed and saves it to MongoDB in the same schema the search uses, resuming from the last message it read.</span>
+            </li>
+            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
+              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
+              <span style="font-size: 16.5px; line-height: 1.55"><strong>Lookup.</strong> The extension queries the Server’s <code class="mono">/search</code> endpoint by question ID, answer IDs or question text, and gets JSON back.</span>
+            </li>
+          </ul>
+          <p style="margin: 0"><a href="server.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)"><span>See the Server, and try its API</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a></p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="ex-code" style="border-top: 1px solid var(--line-soft)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
+        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
+          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
+            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+            <span>Code</span>
+          </p>
+          <h2 id="ex-code" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">Under the hood</h2>
+        </div>
+        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+          <p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty">Plain JavaScript with no build step, split by job. The code is private.</p>
+          <div style="border: 1px solid var(--line-soft); border-radius: 20px; overflow: hidden; background: var(--surface)">
+            <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 24px; border-bottom: 1px solid var(--line-soft); background: var(--surface-2)">
+              <span style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; font-weight: 500">mgaPogiV2/</span>
+              <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted)">JavaScript · Manifest V3</span>
+            </div>
+            <dl style="margin: 0; display: flex; flex-direction: column">
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>manifest.json</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Content scripts matched to quiz, results and LTI frame URLs; storage, tab and shortcut permissions.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>payload/index.js</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Reads questions, answer choices and dropdowns from the page into the localStorage stacks.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>payload/fetch.js</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Builds the three Canvas API URLs from the page address and fetches the submission history.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>payload/answers.js</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Matches the best attempt’s results to each question, for every question type.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>payload/sender.js</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Checks the quiz ID, builds the embeds, sends them with a progress bar and clears what was sent.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>payload/lti.js</span><span>payload/tti.js</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Support for the New Quizzes engine, waiting for its elements to load inside frames.</dd>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px">
+                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>popup/</span></dt>
+                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">The settings popup and its saved toggles.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- More projects and footer -->
+  <footer class="band stars" aria-labelledby="next-title" style="background-color: var(--band); color: var(--band-ink)">
+    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+      <div style="display: flex; flex-direction: column; gap: 18px">
+        <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--band-muted)">
+            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+            <span>Keep exploring</span>
+          </p>
+        <h2 id="next-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.02em">More projects</h2>
+      </div>
+      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
+        <li style="display: flex">
+          <a class="tile" href="spacewar.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Game · C++</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Space War</span>
+          </a>
+        </li>
+        <li style="display: flex">
+          <a class="tile" href="silver-swan.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">IoT · Thesis</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Silver Swan</span>
+          </a>
+        </li>
+        <li style="display: flex">
+          <a class="tile" href="team-balancing.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Machine learning</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Sports Team Balancing</span>
+          </a>
+        </li>
+        <li style="display: flex">
+          <a class="tile" href="server.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Back end</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Server</span>
+          </a>
+        </li>
+        <li style="display: flex">
+          <a class="tile" href="index.html#projects" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Portfolio</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </span>
+            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Back to all projects</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div style="border-top: 1px solid var(--band-line)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px">
+        <p style="margin: 0; font-size: 14px; color: var(--band-muted)">© 2026 Xavier Michael Emmanuel N. Ombrog. All rights reserved.</p>
+        <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-style: italic; font-size: 20px; color: var(--band-muted)">“Thanks be to God.”</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
