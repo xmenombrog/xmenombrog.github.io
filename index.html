@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xavier Michael Emmanuel N. Ombrog — CV and projects</title>
 <meta name="description" content="Computer Science student specializing in Software Engineering at FEU Alabang, building everything from C++ games and firmware to web servers and mobile apps.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Xavier Michael Emmanuel N. Ombrog — CV and projects">
+<meta property="og:description" content="Computer Science student specializing in Software Engineering at FEU Alabang, building everything from C++ games and firmware to web servers and mobile apps.">
+<meta property="og:url" content="https://xmenombrog.github.io/">
+<meta property="og:image" content="https://xmenombrog.github.io/assets/thumbs/spacewar.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1000">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -26,9 +34,6 @@ a:hover{color:var(--accent)}
 .row:hover .plate-art{transform:scale(1.04)}
 .tile{transition:border-color .2s ease,background-color .2s ease}
 .tile:hover{border-color:var(--band-accent) !important;background-color:rgba(200,174,250,0.06) !important}
-.orbit-a{transform:rotate(0deg)}
-.orbit-b{transform:rotate(42deg)}
-.orbit-c{transform:rotate(24deg)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 ::selection{background:var(--accent);color:var(--bg)}
 @media (max-width:600px){.mast-nav{order:3;width:100%}}
@@ -191,11 +196,9 @@ a:hover{color:var(--accent)}
       <div style="display: flex; flex-direction: column">
         <article class="row" data-cats="games cpp" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 40px 0; border-bottom: 1px solid var(--line)">
           <div style="flex: 1 1 340px; min-width: 0; position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-soft)">
-            <div class="plate-art" style="position: absolute; inset: 0">
-              <img src="assets/spacewar/Background2.jpg" alt="" width="1336" height="768" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated">
-              <img src="assets/spacewar/Spaceship.png" alt="" width="256" height="256" style="position: absolute; left: 22%; bottom: 10%; width: 16%; height: auto; image-rendering: pixelated">
-              <img src="assets/spacewar/Spaceship.png" alt="" width="256" height="256" style="position: absolute; right: 22%; top: 10%; width: 16%; height: auto; transform: rotate(180deg); image-rendering: pixelated">
-            </div>
+            <a href="spacewar.html" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+              <img class="plate-art" src="assets/thumbs/spacewar.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            </a>
           </div>
           <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">
@@ -228,16 +231,9 @@ a:hover{color:var(--accent)}
         </article>
         <article class="row" data-cats="hardware cpp" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 40px 0; border-bottom: 1px solid var(--line)">
           <div style="flex: 1 1 340px; min-width: 0; position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-soft)">
-            <div class="stars" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 2.4vw, 32px); box-sizing: border-box">
-              <svg class="orbit orbit-a" aria-hidden="true" viewBox="0 0 400 400" fill="none" style="position: absolute; right: -16%; top: -34%; width: 82%; height: auto; aspect-ratio: 1 / 1; color: var(--line)">
-                <circle cx="200" cy="200" r="118" stroke="currentColor" stroke-width="1.4"></circle>
-                <g transform="rotate(-24 200 200)">
-                  <ellipse cx="200" cy="200" rx="196" ry="70" stroke="currentColor" stroke-width="1.4"></ellipse>
-                  <circle cx="15.8" cy="176.1" r="7" style="fill: var(--accent-2)"></circle>
-                </g>
-              </svg>
-              <span style="position: relative; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; color: var(--ink)">C++ / Swift</span>
-            </div>
+            <a href="silver-swan.html" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+              <img class="plate-art" src="assets/thumbs/silver-swan.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            </a>
           </div>
           <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">
@@ -281,41 +277,40 @@ a:hover{color:var(--accent)}
         </article>
         <article class="row" data-cats="web" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 40px 0; border-bottom: 1px solid var(--line)">
           <div style="flex: 1 1 340px; min-width: 0; position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-soft)">
-            <div class="stars" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 2.4vw, 32px); box-sizing: border-box">
-              <svg class="orbit orbit-b" aria-hidden="true" viewBox="0 0 400 400" fill="none" style="position: absolute; right: -16%; top: -34%; width: 82%; height: auto; aspect-ratio: 1 / 1; color: var(--line)">
-                <circle cx="200" cy="200" r="118" stroke="currentColor" stroke-width="1.4"></circle>
-                <g transform="rotate(-24 200 200)">
-                  <ellipse cx="200" cy="200" rx="196" ry="70" stroke="currentColor" stroke-width="1.4"></ellipse>
-                  <circle cx="15.8" cy="176.1" r="7" style="fill: var(--accent-2)"></circle>
-                </g>
-              </svg>
-              <span style="position: relative; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; color: var(--ink)">node.js</span>
-            </div>
+            <a href="server.html" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+              <img class="plate-art" src="assets/thumbs/server.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            </a>
           </div>
           <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">
               <span>Back end</span>
-              <span>2025</span>
+              <span>2025–2026</span>
+              <span style="color: var(--accent-2)">V2 → V3</span>
             </div>
-            <h3 style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 500; font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.05; letter-spacing: -0.01em">ServerV2</h3>
-            <p style="margin: 0; max-width: 38rem; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty">A Node.js and Express server for querying a MongoDB Atlas database of questions and answers, with rate limiting and CORS support.</p>
+            <h3 style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 500; font-size: clamp(2rem, 3.2vw, 2.875rem); line-height: 1.05; letter-spacing: -0.01em">Server</h3>
+            <p style="margin: 0; max-width: 38rem; font-size: 16.5px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty">A Node.js and Express API that looks up questions and answers in MongoDB Atlas. V3 rebuilt the search with answer-ID matching and fuzzy text search, and added automatic reconnects, health checks and a built-in ingest bot.</p>
             <ul aria-label="Built with" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
               <li style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2)">JavaScript</li>
               <li style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2)">Node.js</li>
               <li style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2)">Express</li>
               <li style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2)">MongoDB</li>
+              <li style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink-2)">Discord.js</li>
             </ul>
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-top: 6px">
-              <a class="btn" href="serverv2.html#demo" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-size: 14.5px; font-weight: 500; letter-spacing: 0.04em; transition: background-color 0.2s ease, color 0.2s ease">
+              <a class="btn" href="server.html#demo" style="display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 20px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-size: 14.5px; font-weight: 500; letter-spacing: 0.04em; transition: background-color 0.2s ease, color 0.2s ease">
                 <span>Try the API</span>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5l12 7-12 7z"></path></svg>
               </a>
-              <a href="serverv2.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)">
+              <a href="server.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)">
                 <span>Case study</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
               </a>
+              <a href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)">
+                <span>V3 source</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
+              </a>
               <a href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)">
-                <span>Source</span>
+                <span>V2 source</span>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
               </a>
             </div>
@@ -323,16 +318,9 @@ a:hover{color:var(--accent)}
         </article>
         <article class="row" data-cats="data" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 40px 0; border-bottom: 1px solid var(--line)">
           <div style="flex: 1 1 340px; min-width: 0; position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line-soft)">
-            <div class="stars" style="position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 2.4vw, 32px); box-sizing: border-box">
-              <svg class="orbit orbit-c" aria-hidden="true" viewBox="0 0 400 400" fill="none" style="position: absolute; right: -16%; top: -34%; width: 82%; height: auto; aspect-ratio: 1 / 1; color: var(--line)">
-                <circle cx="200" cy="200" r="118" stroke="currentColor" stroke-width="1.4"></circle>
-                <g transform="rotate(-24 200 200)">
-                  <ellipse cx="200" cy="200" rx="196" ry="70" stroke="currentColor" stroke-width="1.4"></ellipse>
-                  <circle cx="15.8" cy="176.1" r="7" style="fill: var(--accent-2)"></circle>
-                </g>
-              </svg>
-              <span style="position: relative; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.25rem, 3.6vw, 3.25rem); line-height: 1; letter-spacing: -0.01em; color: var(--ink)">python</span>
-            </div>
+            <a href="team-balancing.html" tabindex="-1" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+              <img class="plate-art" src="assets/thumbs/team-balancing.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+            </a>
           </div>
           <div style="flex: 1.4 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
             <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted)">
