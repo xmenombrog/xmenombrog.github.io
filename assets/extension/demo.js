@@ -212,7 +212,7 @@
         for (const c of calls) {
           say(`<span class="t-key">GET</span> ${esc(c.url)}`);
           if (!reduce) await wait(220);
-          html += `<p class="demo-label mono" style="letter-spacing:0;text-transform:none">GET ${esc(c.url)}</p><pre class="term">${json(c.body)}</pre>`;
+          html += `<p class="demo-label mono ex-call">GET ${esc(c.url)}</p><pre class="term">${json(c.body)}</pre>`;
         }
         say(`✅ Fetched ${SUBMISSION_DATA.length} submission entries.`);
         results = SUBMISSION_DATA;
@@ -237,7 +237,7 @@
         say('<span class="t-muted">Server · Discord ingest bot</span>');
         const docs = payloads.map(ingest);
         docs.forEach((d) => say(`Saved: ${esc(d.Question.slice(0, 48))}…`));
-        out.innerHTML = `<p class="demo-label">MongoDB documents (Server schema)</p><pre class="term">${json(docs)}</pre><p class="demo-note">These are the documents the <a href="server.html#demo" style="text-decoration:underline;text-underline-offset:4px">Server</a> searches by question ID, answer IDs or text.</p>`;
+        out.innerHTML = `<p class="demo-label">MongoDB documents (Server schema)</p><pre class="term">${json(docs)}</pre><p class="demo-note">These are the documents the <a href="server.html#demo" class="inline-link">Server</a> searches by question ID, answer IDs or text.</p>`;
       } else {
         step = -1;
         page.classList.remove('is-submitted');

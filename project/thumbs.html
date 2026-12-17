@@ -1,0 +1,83 @@
+<!doctype html>
+<!-- Source for assets/thumbs/. Serve the site folder, open this page and screenshot it:
+     thumbs.html#server        1120x700 card image
+     thumbs.html#server-share  1200x630 link preview with the project name -->
+<html lang="en"><head><meta charset="utf-8"><title>Thumbnails</title><base href="../">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..11,500..600&family=DM+Mono:wght@400;500&family=Jost:wght@400..600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:SWPixels;src:url(assets/spacewar/Pixels.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#100B21;overflow:hidden}p{margin:0}
+.art{display:none;position:relative;width:1120px;height:700px;overflow:hidden;background:#100B21;color:#EFEDF8;font:500 26px/1.45 Jost}
+.art.on{display:block}.mono{font-family:'DM Mono',monospace}
+.stars{background-image:radial-gradient(circle at 18% 26%,rgba(239,237,248,.55) 0 1.4px,transparent 2.2px),radial-gradient(circle at 72% 64%,rgba(200,174,250,.45) 0 1.6px,transparent 2.6px);background-size:230px 230px,330px 330px}
+.box{position:absolute;border-radius:22px;background:#18132D;box-shadow:0 0 0 2px #3F3A5A}
+.v{color:#C8AEFA}.g{color:#9BE3B4}
+body.share{width:1200px;height:630px}
+.share .art{position:absolute;left:428px;top:63px;border-radius:26px;transform:scale(.72);transform-origin:0 0;box-shadow:0 0 0 3px #3F3A5A}
+#cap{display:none}.share #cap{display:flex;position:absolute;left:56px;top:0;bottom:0;width:340px;flex-direction:column;justify-content:center;gap:20px;color:#EFEDF8}
+#cap b{font:500 58px/1.05 'Bodoni Moda';font-variation-settings:'opsz' 6;letter-spacing:-.015em}#cap span{font:400 25px/1.4 Jost;color:#CBC7DD}
+</style></head><body>
+<div id="cap"><b></b><span></span></div>
+
+<div class="art" id="spacewar"><canvas id="sw" width="1120" height="700"></canvas></div>
+
+<div class="art stars" id="silver-swan">
+  <div id="scale" style="position:absolute;left:70px;top:70px;width:120px;height:560px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column"></div>
+  <svg style="position:absolute;left:250px;top:70px" width="330" height="560" viewBox="0 0 330 560"><rect x="2" y="2" width="326" height="556" rx="30" fill="#1C1735" stroke="#3F3A5A" stroke-width="3"/><rect x="115" y="34" width="100" height="14" rx="7" fill="#EFEDF8"/><path d="M105 110h120v300a60 60 0 0 1-120 0z" fill="#2A2446" stroke="#CBC7DD" stroke-width="6"/><path d="M111 215h108v195a54 54 0 0 1-108 0z" fill="#FBEFB0"/><g stroke="#C8AEFA" stroke-width="6" stroke-linecap="round"><path d="M36 270h46M248 270h46M36 360h46M248 360h46"/></g></svg>
+  <svg style="position:absolute;left:606px;top:300px" width="70" height="104" viewBox="0 0 24 36" fill="none" stroke="#C8AEFA" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10L19 24L12 31V5L19 12L5 26"/></svg>
+  <div class="box" style="left:704px;top:50px;width:346px;height:600px;border-radius:48px;padding:56px 38px">
+    <p style="color:#CBC7DD">Hydration</p><p style="font-size:64px;font-weight:600;line-height:1.15">Level 2</p><p class="g" style="margin:6px 0 40px;font-size:30px">Well hydrated</p>
+    <div id="bars" style="display:flex;align-items:flex-end;gap:8px;height:230px;border-bottom:3px solid #746E93"></div></div>
+</div>
+
+<div class="art stars" id="server">
+  <div class="box mono" style="left:60px;top:70px;width:590px;height:560px;background:#0B0E24;padding:40px 38px;font-size:27px;line-height:1.62;white-space:pre"><span class="v">GET</span> /search
+?answerIds=5003,5001
+
+<span class="g">200 OK</span>
+{
+  <span class="v">"Question"</span>: <span class="g">"First in,
+      first out?"</span>,
+  <span class="v">"Answer"</span>: <span class="g">"Queue"</span>
+}</div>
+  <div id="steps" style="position:absolute;left:700px;top:70px;width:360px;height:560px;display:flex;flex-direction:column;gap:16px"></div>
+</div>
+
+<div class="art stars" id="team-balancing"><div id="facets" style="position:absolute;inset:44px 56px;display:grid;grid-template-columns:1fr 1fr;gap:22px"></div></div>
+
+<div class="art stars" id="extension">
+  <div class="box" style="left:56px;top:70px;width:470px;height:560px;background:#FBFAFE;color:#1d1a2b;overflow:hidden"><div style="height:62px;background:#E3DFF0;display:flex;align-items:center;gap:10px;padding:0 22px"><i class="d"></i><i class="d"></i><i class="d"></i></div>
+    <div style="padding:26px 28px;display:flex;flex-direction:column;gap:14px;font-size:27px"><p class="hit" style="font-weight:600">What does HTTP status 404 mean?</p><p class="o">Forbidden</p><p class="o hit">Not Found</p><p class="o">Server error</p><p class="o">Redirect</p></div></div>
+  <svg style="position:absolute;left:544px;top:215px" width="64" height="44" viewBox="0 0 64 44" fill="none" stroke="#C8AEFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22h52M42 6l16 16-16 16"/></svg>
+  <div class="box" style="left:628px;top:120px;width:436px;height:232px;border-left:10px solid #FF69B4;padding:28px 30px;background:#0B0E24"><p style="font-weight:600;font-size:28px">HTTP status 404?</p><p class="g" style="margin:12px 0;font-size:32px">✓ Not Found</p><p class="mono" style="font-size:22px;color:#B0AAC6">question 1102</p></div>
+  <svg style="position:absolute;left:824px;top:372px" width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="#C8AEFA" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4v48M6 38l16 16 16-16"/></svg>
+  <svg style="position:absolute;left:771px;top:452px" width="150" height="176" viewBox="0 0 150 170" fill="#18132D" stroke="#C8AEFA" stroke-width="6"><path d="M9 26v118c0 11 30 20 66 20s66-9 66-20V26"/><ellipse cx="75" cy="26" rx="66" ry="20"/><path fill="none" d="M9 66c0 11 30 20 66 20s66-9 66-20M9 106c0 11 30 20 66 20s66-9 66-20"/></svg>
+</div>
+<div class="art stars" id="home"><svg style="position:absolute;inset:0" width="1120" height="700" viewBox="0 0 1120 700" fill="none" stroke="#746E93" stroke-width="3"><circle cx="560" cy="350" r="318" stroke-dasharray="3 14"/><ellipse cx="560" cy="350" rx="318" ry="114" transform="rotate(-24 560 350)"/></svg><img src="assets/portrait.jpg" style="position:absolute;left:335px;top:125px;width:450px;height:450px;border-radius:50%;object-fit:cover"><i style="position:absolute;left:800px;top:120px;width:24px;height:24px;background:#F6A3AF;transform:rotate(45deg)"></i></div>
+<style>.d{width:15px;height:15px;border-radius:50%;background:#A9A3C2}.o{padding:5px 12px 5px 46px;border-radius:10px;position:relative}.o::before{content:"";position:absolute;left:12px;top:14px;width:22px;height:22px;border-radius:50%;border:3px solid #827D9A}.hit{background:#E6DCFB;box-shadow:0 0 0 4px #7B4FD6;border-radius:10px}p.hit:not(.o){padding:6px 12px}</style>
+<script src="assets/teams/data.js"></script>
+<script>
+const [id, share] = location.hash.slice(1).split(/-(share)$/); const $ = (x) => document.getElementById(x);
+const CAP = { home: ['Xavier Michael Emmanuel Novio Ombrog', 'Computer Science student at FEU Alabang. Projects and résumé.'], spacewar: ['Space War', 'A two-player game in C++, playable in the browser'], 'silver-swan': ['Silver Swan', 'A smart urinalysis system with iOS and Android apps'], server: ['Server', 'A question-and-answer API, from V2 to V3'], 'team-balancing': ['Sports Team Balancing', 'Fair teams from K-Means player groups'], extension: ['MgaPogi Extension', 'A Chrome extension that extracts quiz data'] };
+$(id).classList.add('on'); if (share) document.body.className = 'share'; if (id === 'home') $('cap').children[0].style.fontSize = '44px';
+$('cap').children[0].textContent = CAP[id][0]; $('cap').children[1].textContent = CAP[id][1];
+['#FAF9E9', '#FFFAD4', '#F9F1B5', '#EBE885', '#E0D462', '#D9C336', '#CBA13E', '#A38331'].forEach((h, i) => $('scale').insertAdjacentHTML('beforeend', `<div style="flex:1;background:${h};color:#2a2200;display:flex;align-items:center;justify-content:center;font:600 30px Jost;${i === 1 ? 'box-shadow:inset 0 0 0 7px #7B4FD6' : ''}">${i + 1}</div>`));
+[18, 100, 34, 8, 2, 2, 2, 2].forEach((v, i) => $('bars').insertAdjacentHTML('beforeend', `<i style="flex:1;height:${v}%;background:${i === 1 ? '#C8AEFA' : '#6F6394'};border-radius:5px 5px 0 0"></i>`));
+['Question ID', 'Answer IDs', 'Exact text', 'Fuzzy search', 'AI fallback'].forEach((t, i) => $('steps').insertAdjacentHTML('beforeend', `<div style="flex:1;display:flex;align-items:center;gap:20px;padding:0 26px;border-radius:18px;font-size:31px;background:${i === 1 ? '#C8AEFA' : '#18132D'};color:${i === 1 ? '#100B21' : '#EFEDF8'};box-shadow:0 0 0 2px ${i === 1 ? '#C8AEFA' : '#3F3A5A'}"><b style="font-weight:600;opacity:.75">${i + 1}</b>${t}</div>`));
+const D = window.TEAM_DATA, m = D.k[4], jit = (i, s) => ((Math.sin(i * 12.9898 + s * 78.233) * 43758.5453) % 1) * 0.22;
+for (let c = 0; c < 4; c++) { const X = (v) => 10 + ((v - 1) / 9) * 440, Y = (v) => 196 - ((v - 1) / 9) * 190; let a = '', b = '';
+  D.players.forEach((p, i) => { const x = X((p.f[0] + p.f[1]) / 2 + jit(i, 1)), y = Y((p.f[2] + p.f[3]) / 2 + jit(i, 2)); if (m.labels[i] === c) b += `<circle cx="${x}" cy="${y}" r="9.5" fill="#C8AEFA" stroke="#18132D" stroke-width="3"/>`; else a += `<circle cx="${x}" cy="${y}" r="5.5" fill="#5A5378"/>`; });
+  $('facets').insertAdjacentHTML('beforeend', `<div style="border-radius:20px;background:#18132D;box-shadow:0 0 0 2px #3F3A5A;padding:18px 24px;display:flex;flex-direction:column;gap:6px"><p style="font-size:29px;font-weight:600">${m.names[c].replace(/ \(.*/, '')}</p><svg viewBox="0 0 460 204" style="flex:1;min-height:0">${a}${b}</svg></div>`); }
+(async () => { if (id !== 'spacewar') return;
+  const load = (n) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = 'assets/spacewar/' + n; });
+  const [bg, ship, bullet, boom] = await Promise.all(['Background2.jpg', 'Spaceship.png', 'Bullet.png', 'Explode.png'].map(load)); await document.fonts.load('60px SWPixels');
+  const tint = (rgb) => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.drawImage(ship, 0, 0, 256, 256); const d = g.getImageData(0, 0, 256, 256), p = d.data; for (let i = 0; i < p.length; i += 4) if (p[i] === 246 && p[i + 1] === 172 && p[i + 2] === 109 && p[i + 3] === 255) [p[i], p[i + 1], p[i + 2]] = rgb; g.putImageData(d, 0, 0); return c; };
+  const x = $('sw').getContext('2d'); x.imageSmoothingEnabled = false; x.drawImage(bg, 0, 0, 1336, 768, -49, 0, 1218, 700);
+  const put = (im, cx, cy, s, deg) => { x.save(); x.translate(cx, cy); x.rotate(deg * Math.PI / 180); x.drawImage(im, -s / 2, -s / 2, s, s); x.restore(); };
+  const a = [300, 500], b = [840, 270], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI + 90;
+  put(tint([70, 110, 255]), ...a, 170, ang); put(tint([255, 40, 40]), ...b, 170, ang + 194);
+  for (const t of [0.28, 0.46, 0.63]) put(bullet, a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 80, ang);
+  x.drawImage(boom, 300, 195, 100, 100, b[0] - 145, b[1] + 5, 110, 110);
+  [[24, 'PLAYER 1', .8], [776, 'PLAYER 2', .4]].forEach(([l, t, f]) => { x.fillStyle = 'rgba(25,25,25,.8)'; x.fillRect(l, 52, 320, 30); x.fillStyle = '#f00'; x.fillRect(l, 52, 320 * f, 30); x.strokeStyle = '#fff'; x.lineWidth = 4; x.strokeRect(l - 2, 50, 324, 34); x.font = '72px SWPixels'; x.lineWidth = 6; x.strokeStyle = '#000'; x.fillStyle = '#fff'; x.strokeText(t, l, 40); x.fillText(t, l, 40); });
+})();
+</script></body></html>

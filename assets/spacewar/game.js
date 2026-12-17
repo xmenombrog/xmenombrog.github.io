@@ -2,7 +2,7 @@
 // (github.com/KeMeNoToRiKo/Spacewar.Project). The constants, update order and
 // drawing positions follow Game.cpp, Spaceship.cpp and Bullet.cpp so the port
 // plays like the desktop build. Web-only additions: Start/pause overlay,
-// R to restart, M to mute, F for full screen.
+// R to restart, M to mute, F for full screen, touch pads on phones and tablets.
 (() => {
   'use strict';
 
@@ -15,7 +15,10 @@
   const startBtn = document.getElementById('sw-start');
   const muteBtn = document.getElementById('sw-mute');
   const fsBtn = document.getElementById('sw-fullscreen');
-  const touchNote = document.getElementById('sw-touch');
+  const pads = document.getElementById('sw-pads');
+  const againBtn = document.getElementById('sw-restart');
+
+  const hasTouch = !!(window.matchMedia && window.matchMedia('(any-pointer: coarse)').matches);
 
   const BASE = 'assets/spacewar/';
   const W = 1280;
@@ -370,6 +373,7 @@
     p2.reset();
     bullets = [];
     fireSource = null;
+    if (againBtn) againBtn.hidden = true;
   }
 
   // ---------- Rendering ----------
@@ -426,7 +430,7 @@
       if (p1.destroyed && p2.destroyed) drawText('TIE!', 615, 390, 20, FONT_SMALL, '#fff');
       else if (p1.destroyed) drawText('Player 2 WINS!', 500, 390, 20, FONT_SMALL, '#fff');
       else drawText('PLAYER 1 WINS!', 500, 390, 20, FONT_SMALL, '#fff');
-      const hint = 'Press R to restart';
+      const hint = hasTouch ? 'Press R or Play again' : 'Press R to restart';
       drawText(hint, (W - textWidth(hint, 14, FONT_SMALL)) / 2, 460, 14, FONT_SMALL, '#fff');
     }
   }
@@ -451,6 +455,7 @@
       }
       if (steps === 5) acc = 0;
       render();
+      if (hasTouch && againBtn) againBtn.hidden = !(p1.destroyed || p2.destroyed);
     }
     requestAnimationFrame(frame);
   }
@@ -545,8 +550,34 @@
     if (running && !paused) stage.focus({ preventScroll: true });
   });
 
-  if (touchNote && window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
-    touchNote.hidden = false;
+  // ---------- Touch pads: each button holds down the key it stands for ----------
+  if (pads && hasTouch) {
+    pads.hidden = false;
+    // Full screen would hide the pads, so phones don't get that button.
+    if (window.matchMedia('(hover: none)').matches) fsBtn.hidden = true;
+    pads.querySelectorAll('[data-key]').forEach((b) => {
+      const release = () => {
+        b.classList.remove('is-down');
+        keys.delete(b.dataset.key);
+      };
+      b.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); // keep focus on the arena, which would otherwise pause
+        if (b.setPointerCapture) b.setPointerCapture(e.pointerId);
+        if (!ready) return;
+        if (!running || paused) resume();
+        b.classList.add('is-down');
+        keys.add(b.dataset.key);
+      });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => b.addEventListener(t, release));
+      b.addEventListener('mousedown', (e) => e.preventDefault());
+      b.addEventListener('contextmenu', (e) => e.preventDefault());
+    });
+    againBtn.addEventListener('mousedown', (e) => e.preventDefault());
+    againBtn.addEventListener('click', () => {
+      restart();
+      againBtn.hidden = true;
+      resume();
+    });
   }
 
   Promise.all([

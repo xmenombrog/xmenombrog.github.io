@@ -3,160 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <title>Server — Project</title>
 <meta name="description" content="Server: a Node.js and Express API for a MongoDB question-and-answer database, from V2 to V3: answer-ID and fuzzy search, reconnects, health checks and an AI fallback. Try both versions in the browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Server — Project">
 <meta property="og:description" content="Server: a Node.js and Express API for a MongoDB question-and-answer database, from V2 to V3: answer-ID and fuzzy search, reconnects, health checks and an AI fallback. Try both versions in the browser.">
 <meta property="og:url" content="https://xmenombrog.github.io/server.html">
-<meta property="og:image" content="https://xmenombrog.github.io/assets/thumbs/server.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1000">
+<meta property="og:image" content="https://xmenombrog.github.io/assets/thumbs/server-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=DM+Mono:wght@400;500&amp;family=Jost:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..11,500..600&amp;family=DM+Mono:wght@400;500&amp;family=Jost:ital,wght@0,400..600;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/demos.css">
-<style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#100B21}
-body:has(.t-day){background:#F7F6FB}
-.t-night{--bg:#100B21;--surface:#18132D;--surface-2:#221C3A;--ink:#EFEDF8;--ink-2:#CBC7DD;--muted:#A6A0BC;--line:#373350;--line-soft:#26223D;--accent:#C8AEFA;--accent-2:#F6A3AF;--btn:#C8AEFA;--btn-ink:#100B21;--btn-hover:#EFEDF8;--star:rgba(239,237,248,0.5);--star-dim:rgba(200,174,250,0.4);color-scheme:dark}
-.t-day{--bg:#F7F6FB;--surface:#FDFDFF;--surface-2:#EAE8F3;--ink:#18132D;--ink-2:#423E5B;--muted:#605C79;--line:#D1CFDD;--line-soft:#E2E0EA;--accent:#623BAB;--accent-2:#A6344F;--btn:#623BAB;--btn-ink:#F7F6FB;--btn-hover:#18132D;--star:rgba(24,19,45,0.22);--star-dim:rgba(98,59,171,0.24);color-scheme:light}
-.band{--band:#18132D;--band-ink:#EFEDF8;--band-muted:#A6A0BC;--band-line:#373350;--band-accent:#C8AEFA;--accent:#C8AEFA;--accent-2:#F6A3AF;--star:rgba(239,237,248,0.4);--star-dim:rgba(200,174,250,0.3)}
-.stars{background-image:radial-gradient(circle at 18% 26%,var(--star) 0 1px,transparent 1.6px),radial-gradient(circle at 72% 64%,var(--star-dim) 0 1.2px,transparent 2px),radial-gradient(circle at 44% 82%,var(--star) 0 0.7px,transparent 1.3px);background-size:190px 190px,270px 270px,350px 350px}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--accent)}
-.band a:hover{color:var(--band-accent)}
-.btn:hover{background:var(--btn-hover) !important;color:var(--btn-ink) !important}
-.toggle:hover{border-color:var(--accent) !important}
-.tile{transition:border-color .2s ease,background-color .2s ease}
-.tile:hover{border-color:var(--band-accent) !important;background-color:rgba(200,174,250,0.06) !important}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-::selection{background:var(--accent);color:var(--bg)}
-@media (max-width:600px){.mast-nav{order:3;width:100%}}
-.t-day .icon-sun,.t-night .icon-moon{display:none}
-[hidden]{display:none !important}
-[hidden]{display:none !important}
-.sv-meter{height:8px;border-radius:99px;background:var(--line-soft);overflow:hidden}
-.sv-meter span{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease}
-.sv-db{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
-.sv-db li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-top:1px solid var(--line-soft)}
-.sv-db-id{font-size:13px;color:var(--accent)}
-.sv-db-q{flex:1 1 200px;font-size:15px;line-height:1.45}
-.sv-db-actions{display:flex;gap:6px}
-.sv-db .chip{min-height:34px;padding:0 10px;font-size:13px}
-.sv-headers{color:#8E89A8}
-.sv-console{height:300px;font-size:12.5px}
-.sv-compare th[scope="row"]{text-align:left;font-weight:600;white-space:nowrap;vertical-align:top}
-.sv-compare td{text-align:left;white-space:normal;vertical-align:top;line-height:1.5;min-width:220px}
-.sv-compare thead th{text-align:left}
-.sv-compare td:last-child{color:var(--ink)}
-.sv-compare td:nth-child(2){color:var(--ink-2)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style>
 <script src="assets/server/sim.js" defer></script>
 </head>
 <body>
-<div id="top" class="t-night" style="background: var(--bg); color: var(--ink); font-family: 'Jost', 'Futura', 'Avenir Next', 'Century Gothic', sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; transition: background-color 0.3s ease, color 0.3s ease">
+<div id="top" class="t-night site">
   <script src="site.js"></script>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <!-- Masthead and title, over a faint starfield -->
-  <div class="stars" style="border-bottom: 1px solid var(--line-soft)">
-    <header>
-      <div style="max-width: 1280px; margin: 0 auto; padding: 18px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px">
-        <a href="index.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto">
-          <span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-          <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1; letter-spacing: 0.01em">Xavier Michael Emmanuel Novio Ombrog</span>
-        </a>
-        <nav class="mast-nav" aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase">
-          <a href="index.html#projects" style="display: flex; align-items: center; min-height: 44px">Projects</a>
-          <a href="index.html#resume" style="display: flex; align-items: center; min-height: 44px">Résumé</a>
-          <a href="index.html#contact" style="display: flex; align-items: center; min-height: 44px">Contact</a>
-        </nav>
-        <button type="button" class="toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme" style="width: 44px; height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: border-color 0.2s ease">
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg>
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg>
-        </button>
-      </div>
-    </header>
+  <!-- Header: stays in view while scrolling -->
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="brand" href="index.html"><span class="brand-name">Xavier Michael Emmanuel Novio Ombrog</span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html#projects" aria-current="true">Projects</a>
+        <a href="resume.html">Résumé</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button type="button" class="toggle" id="theme-toggle" aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"></path></svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"></path></svg>
+      </button>
+    </div>
+  </header>
 
+  <!-- Title, over a faint starfield -->
+  <div class="stars rule-b">
     <!-- Title -->
-    <section aria-labelledby="pj-title" style="max-width: 1280px; margin: 0 auto; padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) clamp(48px, 6vw, 80px); box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
-      <a href="index.html#projects" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2)">
+    <section class="wrap title-block" aria-labelledby="pj-title">
+      <a class="link link--back" href="index.html#projects">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
         <span>All projects</span>
       </a>
-      <p style="margin: 20px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">
-        <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
+      <p class="meta">
         <span>Back end</span>
         <span>2025–2026</span>
-        <span style="color: var(--accent-2)">V2 → V3</span>
+        <span class="hl">V2 → V3</span>
       </p>
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 64px">
-        <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-          <h1 id="pj-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(3.5rem, 10vw, 9rem); line-height: 0.92; letter-spacing: -0.03em; text-wrap: balance">Server</h1>
-          <p style="margin: 0; max-width: 40rem; font-size: clamp(1.125rem, 1.5vw, 1.3rem); line-height: 1.6; color: var(--ink-2); text-wrap: pretty">A Node.js and Express API that looks up questions and their answers in MongoDB Atlas for a companion browser extension. Version 3 rebuilt the search and made the server keep itself running.</p>
+      <div class="title-row">
+        <div class="title-text">
+          <h1 id="pj-title" class="display">Server</h1>
+          <p class="intro">A Node.js and Express API that looks up questions and their answers in MongoDB Atlas for a companion browser extension. Version 3 rebuilt the search and made the server keep itself running.</p>
         </div>
-        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
-          <a class="btn" href="#demo" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 12px; background: var(--btn); color: var(--btn-ink); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; transition: background-color 0.2s ease, color 0.2s ease">
+        <div class="actions">
+          <a class="btn" href="#demo">
             <span>Try the API</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg>
           </a>
-          <a href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)"><span>V3 source</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
-          <a href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; text-decoration-color: var(--accent)"><span>V2 source</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+          <a class="link" href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener"><span>V3 source</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+          <a class="link" href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener"><span>V2 source</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
         </div>
       </div>
     </section>
   </div>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- Facts -->
-    <div style="border-bottom: 1px solid var(--line-soft)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px); box-sizing: border-box">
-        <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 0 40px">
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
-            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Type</dt>
-            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">REST API</dd>
+    <div class="rule-b">
+      <div class="wrap">
+        <dl class="facts">
+          <div class="fact">
+            <dt class="fact-k">Type</dt>
+            <dd class="fact-v">REST API</dd>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
-            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Built with</dt>
-            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">Node.js, Express 5, MongoDB</dd>
+          <div class="fact">
+            <dt class="fact-k">Built with</dt>
+            <dd class="fact-v">Node.js, Express 5, MongoDB</dd>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
-            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Versions</dt>
-            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">V2 (2025) and V3</dd>
+          <div class="fact">
+            <dt class="fact-k">Versions</dt>
+            <dd class="fact-v">V2 (2025) and V3</dd>
           </div>
-          <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px 0 32px">
-            <dt style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted)">Rate limit</dt>
-            <dd style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 22px; line-height: 1.3">100 requests per minute</dd>
+          <div class="fact">
+            <dt class="fact-k">Rate limit</dt>
+            <dd class="fact-v">100 requests per minute</dd>
           </div>
         </dl>
       </div>
     </div>
 
     <!-- Interactive demo -->
-    <section id="demo" aria-labelledby="demo-title" style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-direction: column; gap: 32px; scroll-margin-top: 8px">
-      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 64px">
-        <div style="display: flex; flex-direction: column; gap: 18px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
-            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-            <span>Try it</span>
-          </p>
-          <h2 id="demo-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">Send it some requests</h2>
+    <section id="demo" class="wrap block" aria-labelledby="demo-title">
+      <div class="block-head">
+        <div>
+          <h2 id="demo-title" class="h2">Send it some requests</h2>
         </div>
-        <p style="margin: 0; max-width: 34rem; font-size: 16.5px; line-height: 1.6; color: var(--ink-2); text-wrap: pretty">A simulation of both versions running in your browser, with each one’s middleware order, search steps, status codes, headers and console messages, over a small sample database. Switch versions and send the same request.</p>
+        <p class="block-note">A simulation of both versions running in your browser, with each one’s middleware order, search steps, status codes, headers and console messages, over a small sample database. Switch versions and send the same request.</p>
       </div>
       <div class="demo" id="sv-demo">
         <div class="demo-card">
-          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+          <div class="demo-top">
             <h3 class="demo-h">Request</h3>
             <div class="seg" id="sv-version" role="group" aria-label="Server version">
               <button type="button" data-v="2" aria-pressed="false">V2</button>
               <button type="button" data-v="3" aria-pressed="true">V3</button>
             </div>
           </div>
-          <p class="term" id="sv-url" style="margin: 0"></p>
+          <p class="term" id="sv-url"></p>
           <div class="field"><div class="field-row"><label for="sv-qid">questionId</label></div><input type="text" id="sv-qid" value="1001" autocomplete="off" spellcheck="false"></div>
           <div class="field"><div class="field-row"><label for="sv-qtext">questionText</label><span class="field-val" id="sv-qtext-note"></span></div><input type="text" id="sv-qtext" autocomplete="off" spellcheck="false" placeholder="Question text"></div>
           <div class="field"><div class="field-row"><label for="sv-aids">answerIds</label><span class="field-val" id="sv-aids-note"></span></div><input type="text" id="sv-aids" autocomplete="off" spellcheck="false" placeholder="A-1001-2,A-1001-1"></div>
@@ -169,7 +127,7 @@ a:hover{color:var(--accent)}
               <option value="ollama">ollama (not running here)</option>
             </select>
           </div>
-          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <div class="demo-actions">
             <button type="button" class="btn-demo" id="sv-send">Send request</button>
             <button type="button" class="btn-ghost" id="sv-health">GET /health</button>
             <button type="button" class="btn-ghost" id="sv-burst">Send 110 requests</button>
@@ -197,17 +155,13 @@ a:hover{color:var(--accent)}
       </div>
     </section>
 
-    <section aria-labelledby="sv-compare" style="border-top: 1px solid var(--line-soft)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
-        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
-            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-            <span>What changed</span>
-          </p>
-          <h2 id="sv-compare" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">V2 vs V3</h2>
+    <section class="section" aria-labelledby="sv-compare">
+      <div class="wrap split">
+        <div>
+          <h2 id="sv-compare" class="h2">V2 vs V3</h2>
         </div>
-        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-          <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.35; text-wrap: pretty">V2 answered when a question matched exactly. V3 is built to find the right question even when the text doesn’t, and to stay up when the database or the AI doesn’t.</p>
+        <div class="split-body">
+          <p class="lead">V2 answered when a question matched exactly. V3 is built to find the right question even when the text doesn’t, and to stay up when the database or the AI doesn’t.</p>
           <div class="table-wrap">
             <table class="table sv-compare">
               <caption class="sr-only">What changed between Server V2 and V3</caption>
@@ -225,94 +179,80 @@ a:hover{color:var(--accent)}
               </tbody>
             </table>
           </div>
-          <p class="demo-note">From the two repositories: <a href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px">serverV2</a> and <a href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 4px">serverV3</a>. Both run on Express 5.</p>
+          <p class="demo-note">From the two repositories: <a class="inline-link" href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener">serverV2</a> and <a class="inline-link" href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener">serverV3</a>. Both run on Express 5.</p>
         </div>
       </div>
     </section>
-    <section aria-labelledby="sv-flow" style="border-top: 1px solid var(--line-soft)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
-        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
-            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-            <span>Overview</span>
-          </p>
-          <h2 id="sv-flow" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">How V3 handles a request</h2>
+    <section class="section" aria-labelledby="sv-flow">
+      <div class="wrap split">
+        <div>
+          <h2 id="sv-flow" class="h2">How V3 handles a request</h2>
         </div>
-        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-          <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 2.25rem); line-height: 1.35; text-wrap: pretty">In V3, every search request passes CORS, then a rate limiter on /search only, then up to five lookups, cheapest first.</p>
-          <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 0 40px">
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>Question ID</strong> on <code class="mono">Answer.Question_ID</code>: cheap and exact.</span>
+        <div class="split-body">
+          <p class="lead">In V3, every search request passes CORS, then a rate limiter on /search only, then up to five lookups, cheapest first.</p>
+          <ul class="points">
+            <li>
+              <span><strong>Question ID</strong> on <code class="mono">Answer.Question_ID</code>: cheap and exact.</span>
             </li>
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>Answer IDs</strong> sent by the extension, ranked by how many of a question’s answers they match.</span>
+            <li>
+              <span><strong>Answer IDs</strong> sent by the extension, ranked by how many of a question’s answers they match.</span>
             </li>
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>Exact text</strong>, then <strong>Atlas Search</strong> with fuzzy matching when the index exists.</span>
+            <li>
+              <span><strong>Exact text</strong>, then <strong>Atlas Search</strong> with fuzzy matching when the index exists.</span>
             </li>
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>In-app fuzzy search</strong>: normalized text, key terms and Levenshtein similarity, at least 60% alike.</span>
+            <li>
+              <span><strong>In-app fuzzy search</strong>: normalized text, key terms and Levenshtein similarity, at least 60% alike.</span>
             </li>
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>AI fallback</strong> from config.ini (Gemini or Ollama) with a 30-second timeout, or 404.</span>
+            <li>
+              <span><strong>AI fallback</strong> from config.ini (Gemini or Ollama) with a 30-second timeout, or 404.</span>
             </li>
-            <li style="display: flex; align-items: baseline; gap: 16px; padding: 20px 0; border-top: 1px solid var(--line)">
-              <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent); transform: translateY(-2px) rotate(45deg); flex: none"></span>
-              <span style="font-size: 16.5px; line-height: 1.55"><strong>Self-healing database</strong>: one retry, then up to 30 s waiting for a reconnect before a 503.</span>
+            <li>
+              <span><strong>Self-healing database</strong>: one retry, then up to 30 s waiting for a reconnect before a 503.</span>
             </li>
           </ul>
         </div>
       </div>
     </section>
-    <section aria-labelledby="sv-code" style="border-top: 1px solid var(--line-soft)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
-        <div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 18px">
-          <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted)">
-            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-            <span>Code</span>
-          </p>
-          <h2 id="sv-code" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1; letter-spacing: -0.02em">Under the hood</h2>
+    <section class="section" aria-labelledby="sv-code">
+      <div class="wrap split">
+        <div>
+          <h2 id="sv-code" class="h2">Under the hood</h2>
         </div>
-        <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
-          <p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty">V3 keeps V2’s layout and adds the search utilities, the reconnect logic and the tools around it.</p>
-          <div style="border: 1px solid var(--line-soft); border-radius: 20px; overflow: hidden; background: var(--surface)">
-            <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 18px 24px; border-bottom: 1px solid var(--line-soft); background: var(--surface-2)">
-              <span style="font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 13.5px; font-weight: 500">serverV3/</span>
-              <span style="font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted)">JavaScript · Node.js · C++</span>
+        <div class="split-body">
+          <p class="prose">V3 keeps V2’s layout and adds the search utilities, the reconnect logic and the tools around it.</p>
+          <div class="files">
+            <div class="files-head">
+              <span class="files-root">serverV3/</span>
+              <span class="files-tag">JavaScript · Node.js · C++</span>
             </div>
-            <dl style="margin: 0; display: flex; flex-direction: column">
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>index.js</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Express app: CORS, JSON body limit, the rate-limited /search route, /health, the error handler and graceful shutdown. Starts the Discord ingest in the background.</dd>
+            <dl class="files-list">
+              <div class="files-row">
+                <dt><span>index.js</span></dt>
+                <dd>Express app: CORS, JSON body limit, the rate-limited /search route, /health, the error handler and graceful shutdown. Starts the Discord ingest in the background.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>routes/search.js</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">The five-step search with retries and reconnect waits, then the AI fallback and status codes.</dd>
+              <div class="files-row">
+                <dt><span>routes/search.js</span></dt>
+                <dd>The five-step search with retries and reconnect waits, then the AI fallback and status codes.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>routes/searchUtils.js</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Text normalization, Levenshtein similarity and the fuzzy search strategies.</dd>
+              <div class="files-row">
+                <dt><span>routes/searchUtils.js</span></dt>
+                <dd>Text normalization, Levenshtein similarity and the fuzzy search strategies.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>db/mongo.js</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Connection pool, reconnect events, isConnected and waitForReconnect.</dd>
+              <div class="files-row">
+                <dt><span>db/mongo.js</span></dt>
+                <dd>Connection pool, reconnect events, isConnected and waitForReconnect.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>ai/Gemini.js</span><span>ai/ollama.js</span><span>ai/openai.js</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">One client per provider, all taking the model and master prompt from config.ini.</dd>
+              <div class="files-row">
+                <dt><span>ai/Gemini.js</span><span>ai/ollama.js</span><span>ai/openai.js</span></dt>
+                <dd>One client per provider, all taking the model and master prompt from config.ini.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px; border-bottom: 1px solid var(--line-soft)">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>Database/</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">The Discord bot and parser that read question-and-answer posts into MongoDB and keep listening for new ones.</dd>
+              <div class="files-row">
+                <dt><span>Database/</span></dt>
+                <dd>The Discord bot and parser that read question-and-answer posts into MongoDB and keep listening for new ones.</dd>
               </div>
-              <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 20px 24px">
-                <dt style="flex: 0 0 220px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: 'DM Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; color: var(--accent)"><span>config.ini</span><span>config.cpp</span></dt>
-                <dd style="flex: 1 1 280px; margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2)">Provider, model and prompt settings, plus a cross-platform C++ tool to change them.</dd>
+              <div class="files-row">
+                <dt><span>config.ini</span><span>config.cpp</span></dt>
+                <dd>Provider, model and prompt settings, plus a cross-platform C++ tool to change them.</dd>
               </div>
             </dl>
           </div>
@@ -322,85 +262,35 @@ a:hover{color:var(--accent)}
   </main>
 
   <!-- More projects and footer -->
-  <footer class="band stars" aria-labelledby="next-title" style="background-color: var(--band); color: var(--band-ink)">
-    <div style="max-width: 1280px; margin: 0 auto; padding: clamp(80px, 10vw, 136px) clamp(20px, 5vw, 64px) clamp(56px, 7vw, 96px); box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-      <div style="display: flex; flex-direction: column; gap: 18px">
-        <p style="margin: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--band-muted)">
-            <span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; background: var(--accent-2); transform: rotate(45deg); flex: none"></span>
-            <span>Keep exploring</span>
-          </p>
-        <h2 id="next-title" style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.02em">More projects</h2>
+  <footer class="band stars" aria-labelledby="next-title">
+    <div class="wrap block">
+      <div class="block-head">
+        <h2 id="next-title" class="h2">More projects</h2>
+        <a class="link" href="index.html#projects">All projects</a>
       </div>
-      <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
-        <li style="display: flex">
-          <a class="tile" href="spacewar.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Game · C++</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Space War</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="silver-swan.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">IoT · Thesis</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Silver Swan</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="team-balancing.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Machine learning</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Sports Team Balancing</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="extension.html" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Browser extension</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">MgaPogi Extension</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="https://github.com/KeMeNoToRiKo/serverV3" target="_blank" rel="noopener" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">V3 source</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">KeMeNoToRiKo/serverV3</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="https://github.com/KeMeNoToRiKo/serverV2" target="_blank" rel="noopener" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">V2 source</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">KeMeNoToRiKo/serverV2</span>
-          </a>
-        </li>
-        <li style="display: flex">
-          <a class="tile" href="index.html#projects" style="flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 132px; padding: 22px 24px; box-sizing: border-box; border: 1px solid var(--band-line); border-radius: 18px">
-            <span style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
-              <span style="font-size: 12.5px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--band-muted)">Portfolio</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
-            </span>
-            <span style="font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-size: 26px; line-height: 1.2; overflow-wrap: anywhere">Back to all projects</span>
-          </a>
-        </li>
+      <ul class="more">
+        <li><a class="more-card" href="spacewar.html">
+          <img src="assets/thumbs/spacewar.jpg" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          <span><b>Space War</b><small>Two-player game in C++</small></span>
+        </a></li>
+        <li><a class="more-card" href="silver-swan.html">
+          <img src="assets/thumbs/silver-swan.jpg" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          <span><b>Silver Swan</b><small>Smart urinalysis system, thesis</small></span>
+        </a></li>
+        <li><a class="more-card" href="team-balancing.html">
+          <img src="assets/thumbs/team-balancing.jpg" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          <span><b>Sports Team Balancing</b><small>Machine learning</small></span>
+        </a></li>
+        <li><a class="more-card" href="extension.html">
+          <img src="assets/thumbs/extension.jpg" alt="" width="1120" height="700" loading="lazy" decoding="async">
+          <span><b>MgaPogi Extension</b><small>Chrome extension</small></span>
+        </a></li>
       </ul>
     </div>
-    <div style="border-top: 1px solid var(--band-line)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 5vw, 64px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px">
-        <p style="margin: 0; font-size: 14px; color: var(--band-muted)">© 2026 Xavier Michael Emmanuel N. Ombrog. All rights reserved.</p>
-        <p style="margin: 0; font-family: 'Bodoni Moda', 'Bodoni 72', Didot, Georgia, serif; font-style: italic; font-size: 20px; color: var(--band-muted)">“Thanks be to God.”</p>
+    <div class="colophon">
+      <div class="wrap colophon-in">
+        <p>© 2026 Xavier Michael Emmanuel N. Ombrog. All rights reserved.</p>
+        <p>“Thanks be to God.”</p>
       </div>
     </div>
   </footer>

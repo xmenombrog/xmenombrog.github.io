@@ -1,5 +1,5 @@
-// Shared by index.html and spacewar.html. Loaded just inside #top so the saved (or system)
-// theme is applied before the page first paints.
+// Shared by every page. Loaded just inside #top so the saved (or system) theme
+// is applied before the page first paints.
 (() => {
   const root = document.getElementById('top');
   const media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -14,7 +14,8 @@
 
   const applyTheme = () => {
     const isDark = currentTheme() === 'dark';
-    root.className = isDark ? 't-night' : 't-day';
+    root.classList.toggle('t-night', isDark);
+    root.classList.toggle('t-day', !isDark);
     const toggle = document.getElementById('theme-toggle');
     if (toggle) {
       const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
@@ -37,7 +38,68 @@
       applyTheme();
     });
 
-    // Project filter tabs (home page only).
+    // Home page: mark the section being read in the header.
+    const links = [...document.querySelectorAll('.nav a[data-spy]')];
+    const sections = links.map((a) => document.getElementById(a.dataset.spy));
+    if (links.length && sections.every(Boolean)) {
+      let queued = false;
+      const mark = () => {
+        queued = false;
+        const line = window.innerHeight * 0.4;
+        const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let current = -1;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= line) current = i;
+        });
+        if (atEnd) current = links.length - 1;
+        links.forEach((a, i) => {
+          if (i === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      };
+      const queue = () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(mark);
+        }
+      };
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      mark();
+    }
+
+    // Résumé page: print button.
+    const print = document.querySelector('[data-print]');
+    if (print && window.print) {
+      print.hidden = false;
+      print.addEventListener('click', () => window.print());
+    }
+
+    // Copy buttons appear only where the browser can copy.
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        const name = btn.getAttribute('aria-label');
+        let timer;
+        btn.hidden = false;
+        btn.addEventListener('click', () => {
+          const show = (text) => {
+            btn.textContent = text;
+            btn.setAttribute('aria-label', text);
+            clearTimeout(timer);
+            timer = setTimeout(() => {
+              btn.textContent = 'Copy';
+              btn.setAttribute('aria-label', name);
+            }, 2000);
+          };
+          navigator.clipboard.writeText(btn.dataset.copy).then(
+            () => show('Copied'),
+            () => show('Copy failed')
+          );
+        });
+      });
+    }
+
+    // Project filter (home page only).
     const chips = document.querySelectorAll('.tab[data-filter]');
     const cards = document.querySelectorAll('#projects [data-cats]');
     const empty = document.getElementById('no-projects');
